@@ -41,7 +41,7 @@ const CONFIG = {
   // Delivery en Lima: GRATIS si compra 1 unidad; si compra 2 o más
   // se cobra este monto. Solo se muestra en el resumen del
   // formulario final (y en el mensaje de WhatsApp del pedido).
-  COSTO_DELIVERY_LIMA: 10.00,
+  COSTO_DELIVERY_LIMA: 0,
 
   // Precios por cantidad (usado en la sección de descuentos por volumen)
   PRECIO_X2_UNIDAD: 140,   // -20% dscto. (precio por unidad llevando 2)
