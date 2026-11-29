@@ -38,8 +38,9 @@ const CONFIG = {
   PRECIO_TACHADO: 200.00,
   COSTO_INSTALACION_LIMA: 50.00,
 
-  // Costo de delivery para Lima (se suma al total). Pon 0 si el
-  // delivery en Lima es gratis: la tarjeta dirá "Delivery gratis".
+  // Delivery en Lima: GRATIS si compra 1 unidad; si compra 2 o más
+  // se cobra este monto. Solo se muestra en el resumen del
+  // formulario final (y en el mensaje de WhatsApp del pedido).
   COSTO_DELIVERY_LIMA: 10.00,
 
   // Precios por cantidad (usado en la sección de descuentos por volumen)

@@ -101,18 +101,14 @@ const CheckoutModal = (function () {
     }
   }
 
+  // 1 unidad → delivery gratis · 2 o más → CONFIG.COSTO_DELIVERY_LIMA
   function costoDeliveryLima() {
+    if (cantidadActual <= 1) return 0;
     return Number(CONFIG.COSTO_DELIVERY_LIMA) || 0;
   }
 
-  // Textos de las tarjetas de destino según config.js
-  function pintarTarjetasDestino() {
-    const sub = $("#destino-lima-subtitulo");
-    if (!sub) return;
-    const costo = costoDeliveryLima();
-    sub.textContent = (costo > 0 ? "Delivery S/ " + costo.toFixed(costo % 1 ? 2 : 0) : "Delivery gratis") +
-      " · pagas cuando recibes";
-  }
+  // El costo del delivery solo se muestra en el resumen del formulario
+  function pintarTarjetasDestino() {}
 
   function elegirDestino(tipo) {
     mostrarFormulario();
