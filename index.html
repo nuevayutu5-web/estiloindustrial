@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    ⚠️ IMPORTANTE: estas etiquetas (title, description, og:*) son LEÍDAS
+    POR WHATSAPP/FACEBOOK/REDES directamente del HTML estático — esas
+    plataformas no ejecutan JavaScript, así que NO pueden generarse
+    dinámicamente desde config.js. Si cambias PRODUCTO_NOMBRE o la
+    descripción del producto en js/config.js, TIENES QUE actualizar
+    también estas líneas a mano para que coincidan.
+
+    Después de editar, si compartes el link y sigue saliendo la versión
+    vieja, es por caché de WhatsApp/Facebook — fuerza el refresh en:
+    https://developers.facebook.com/tools/debug/ (pega tu URL → "Scrape Again")
+  -->
+  <title>Tendedero Plegable 6 Filas | Envío y Pago Contraentrega a Todo el Perú</title>
+  <meta name="description" content="Tendedero plegable de 6 filas, soporta hasta 120kg, fácil instalación. Pago contra entrega, envíos a todo el Perú. ¡Oferta por tiempo limitado!" />
+
+  <!-- Open Graph (para que se vea bien al compartir en redes / WhatsApp) -->
+  <meta property="og:title" content="Tendedero Plegable 6 Filas" />
+  <meta property="og:description" content="Más espacio para tender, cuando lo necesitas. 6 filas, soporta hasta 120kg. Envíos a todo el Perú, pago contra entrega." />
+  <meta property="og:image" content="assets/images/producto-hero-principal.jpg" />
+  <meta property="og:type" content="product" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/checkout-modal.css" />
+  <link rel="stylesheet" href="css/mejoras_landing.css" />
+  <link rel="stylesheet" href="css/rediseno.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <!-- ===== BARRA DE CONFIANZA (arriba de todo) ===== -->
+  <div class="trust-bar">
+    <div class="trust-bar__item trust-bar__item--destacado">💰 PAGO CONTRA ENTREGA</div>
+    <div class="trust-bar__item">🚚 Envíos a todo el Perú</div>
+    <div class="trust-bar__item">🔒 Compra 100% segura</div>
+  </div>
+
+  <!-- ===== CABECERA DE MARCA ===== -->
+  <header class="rd-header">
+    <div class="contenedor rd-header__in">
+      <a class="rd-logo" href="#seccion-producto" aria-label="Mr. Barril, ir al producto">
+        <span class="rd-logo__mr">MR.</span><span class="rd-logo__barril">BARRIL</span>
+      </a>
+      <div class="rd-header__rating"><span class="rd-header__estrellas">★★★★★</span> +10,000 clientes en Perú</div>
+      <a class="rd-header__wsp" id="whatsapp-flotante" target="_blank" rel="noopener"
+         href="https://api.whatsapp.com/send?phone=51923757221&amp;text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20tendedero%20plegable%20de%206%20filas">
+        <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm6.1 15.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+        <span>Consultar</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECCIÓN PRODUCTO
+       ============================================================ -->
+  <main class="producto contenedor" id="seccion-producto">
+    <div class="producto__grid">
+
+      <!-- ---------------- GALERÍA ----------------
+           Mobile: carrusel horizontal deslizable (scroll-snap) con dots,
+           pensado para el gesto natural de "swipe" de TikTok/Instagram.
+           Desktop (≥900px): miniaturas verticales + imagen grande,
+           controladas por el mismo JS pero mostrando/ocultando con CSS.
+      -->
+      <section class="galeria" aria-label="Galería de imágenes del producto">
+        <div class="galeria__badges">
+          <span class="badge-oferta">🔥 OFERTA POR TIEMPO LIMITADO</span>
+          <span class="badge-envio">🚚 ENVÍOS A TODO EL PERÚ · PAGO CONTRAENTREGA</span>
+        </div>
+
+        <div class="galeria__principal-wrap">
+          <!-- Miniaturas laterales (solo visibles desktop) -->
+          <div class="galeria__miniaturas">
+            <button class="miniatura activa" data-indice="0" aria-label="Ver imagen 1">
+              <img src="assets/images/producto-negro-1.jpg" alt="Miniatura 1 - Tendedero negro" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="1" aria-label="Ver imagen 2">
+              <img src="assets/images/producto-negro-2.jpg" alt="Miniatura 2 - Tendedero negro" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="2" aria-label="Ver imagen 3">
+              <img src="assets/images/producto-negro-3.jpg" alt="Miniatura 3 - Tendedero negro" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="3" aria-label="Ver imagen 4">
+              <img src="assets/images/producto-negro-4.jpg" alt="Miniatura 4 - Tendedero negro" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5">
+              <img src="assets/images/producto-negro-5.jpg" alt="Miniatura 5 - Tendedero negro" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6">
+              <img src="assets/images/producto-blanco-1.jpg" alt="Miniatura 6 - Tendedero blanco" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="6" aria-label="Ver imagen 7">
+              <img src="assets/images/producto-blanco-2.jpg" alt="Miniatura 7 - Tendedero blanco" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="7" aria-label="Ver imagen 8">
+              <img src="assets/images/producto-blanco-3.jpg" alt="Miniatura 8 - Tendedero blanco" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="8" aria-label="Ver imagen 9">
+              <img src="assets/images/producto-blanco-4.jpg" alt="Miniatura 9 - Tendedero blanco" loading="lazy" />
+            </button>
+            <button class="miniatura" data-indice="9" aria-label="Ver imagen 10">
+              <img src="assets/images/producto-blanco-5.jpg" alt="Miniatura 10 - Tendedero blanco" loading="lazy" />
+            </button>
+          </div>
+
+          <!-- Carrusel: cada slide ocupa el 100% del ancho en mobile -->
+          <div class="galeria__carrusel" id="galeria-carrusel">
+
+            <!--
+              SLIDE 1: producto-negro-1.jpg  (NEGRO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide galeria__slide--con-video" data-slide="0" id="slide-con-video">
+              <!--<div class="galeria__overlay-texto" data-overlay-video>
+                <h2>TENDEDERO PLEGABLE<br />6 FILAS</h2>
+                <p>Más espacio para tender, pliegalo cuando lo necesitas.</p>
+              </div>-->
+              <div class="galeria__sello-peso" data-overlay-video>
+                SOPORTA HASTA<br /><strong>120</strong>KG
+              </div>
+              <img src="assets/images/producto-negro-1.jpg" alt="Tendedero negro instalado en pared" id="video-poster-img" />
+              <button class="galeria__play" id="btn-play-video" aria-label="Reproducir video del producto">▶</button>
+              <!--
+                VIDEO DEL PRODUCTO (local). Subí tu archivo a:
+                  assets/videos/producto-video.mp4
+                Recomendado: MP4 (H.264), vertical o cuadrado, 15-40 seg,
+                optimizado para web (< 8-10 MB idealmente).
+              -->
+              <video id="video-producto" class="galeria__video" playsinline preload="none"
+                     poster="assets/images/producto-negro-1.jpg" style="display:none;">
+                <source src="assets/videos/producto-video.mp4" type="video/mp4" />
+                Tu navegador no soporta la reproducción de video.
+              </video>
+            </div>
+
+            <!--
+              SLIDE 2: producto-negro-2.jpg  (NEGRO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="1">
+              <img src="assets/images/producto-negro-2.jpg" alt="Tendedero negro - foto 2" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 3: producto-negro-3.jpg  (NEGRO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="2">
+              <img src="assets/images/producto-negro-3.jpg" alt="Tendedero negro - foto 3" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 4: producto-negro-4.jpg  (NEGRO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="3">
+              <img src="assets/images/producto-negro-4.jpg" alt="Tendedero negro - foto 4" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 5: producto-negro-5.jpg  (NEGRO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="4">
+              <img src="assets/images/producto-negro-5.jpg" alt="Tendedero negro - foto 5" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 6: producto-blanco-1.jpg  (BLANCO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="5">
+              <!--<div class="galeria__overlay-texto">
+                <h2>TENDEDERO PLEGABLE<br />6 FILAS</h2>
+                <p>Más espacio para tender, pliegalo cuando lo necesitas.</p>
+              </div>-->
+              <div class="galeria__sello-peso">
+                SOPORTA HASTA<br /><strong>120</strong>KG
+              </div>
+              <img src="assets/images/producto-blanco-1.jpg" alt="Tendedero blanco instalado en pared" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 7: producto-blanco-2.jpg  (BLANCO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="6">
+              <img src="assets/images/producto-blanco-2.jpg" alt="Tendedero blanco - foto 2" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 8: producto-blanco-3.jpg  (BLANCO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="7">
+              <img src="assets/images/producto-blanco-3.jpg" alt="Tendedero blanco - foto 3" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 9: producto-blanco-4.jpg  (BLANCO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="8">
+              <img src="assets/images/producto-blanco-4.jpg" alt="Tendedero blanco - foto 4" loading="lazy" />
+            </div>
+
+            <!--
+              SLIDE 10: producto-blanco-5.jpg  (BLANCO)
+              Tamaño recomendado: 1200x1500 px (relación 4:5, vertical)
+              Formato: JPG optimizado para web (calidad 80-85%), peso ideal < 300KB
+            -->
+            <div class="galeria__slide" data-slide="9">
+              <img src="assets/images/producto-blanco-5.jpg" alt="Tendedero blanco - foto 5" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dots indicadores (solo mobile, reemplazan a las miniaturas) -->
+        <div class="galeria__dots" id="galeria-dots">
+          <button class="galeria__dot activo" data-indice="0" aria-label="Ir a imagen 1"></button>
+          <button class="galeria__dot" data-indice="1" aria-label="Ir a imagen 2"></button>
+          <button class="galeria__dot" data-indice="2" aria-label="Ir a imagen 3"></button>
+          <button class="galeria__dot" data-indice="3" aria-label="Ir a imagen 4"></button>
+          <button class="galeria__dot" data-indice="4" aria-label="Ir a imagen 5"></button>
+          <button class="galeria__dot" data-indice="5" aria-label="Ir a imagen 6"></button>
+          <button class="galeria__dot" data-indice="6" aria-label="Ir a imagen 7"></button>
+          <button class="galeria__dot" data-indice="7" aria-label="Ir a imagen 8"></button>
+          <button class="galeria__dot" data-indice="8" aria-label="Ir a imagen 9"></button>
+          <button class="galeria__dot" data-indice="9" aria-label="Ir a imagen 10"></button>
+        </div>
+
+        <!-- SELECTOR DE COLOR: Negro (fotos 1-5) / Blanco (fotos 6-10) -->
+        <div class="selector-color" role="group" aria-label="Elige el color del tendedero">
+          <span class="selector-color__label">Color:</span>
+          <button class="selector-color__btn activo" type="button" data-color="negro" data-slide-color="0">
+            <span class="selector-color__muestra selector-color__muestra--negro"></span>
+            Negro
+          </button>
+          <button class="selector-color__btn" type="button" data-color="blanco" data-slide-color="5">
+            <span class="selector-color__muestra selector-color__muestra--blanco"></span>
+            Blanco
+          </button>
+        </div>
+
+        <!-- Características rápidas debajo de la galería -->
+        <div class="caracteristicas-rapidas">
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">🎯</div>
+            <div class="caracteristica-rapida__titulo">6 FILAS</div>
+            <div class="caracteristica-rapida__detalle">Más espacio para tender</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">📦</div>
+            <div class="caracteristica-rapida__titulo">PLEGABLE</div>
+            <div class="caracteristica-rapida__detalle">Guárdalo cuando no lo uses</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">🛠️</div>
+            <div class="caracteristica-rapida__titulo">ACERO GALVANIZADO</div>
+            <div class="caracteristica-rapida__detalle">Pintura electrostatica al Horno</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">⚡</div>
+            <div class="caracteristica-rapida__titulo">FÁCIL INSTALACIÓN</div>
+            <div class="caracteristica-rapida__detalle">Listo en minutos</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- INFO DE COMPRA ---------------- -->
+      <section class="info-compra" aria-label="Información de compra">
+        <div class="info-compra__viendo">
+          <span class="punto-verde"></span>
+          <span data-personas-viendo>20 personas están viendo este producto</span>
+        </div>
+
+        <div class="rd-kicker">🔥 Visto por +225 mil personas en TikTok</div>
+
+        <h1 class="info-compra__titulo">
+          TENDEDERO PLEGABLE 6 FILAS
+          <span class="info-compra__verificado">✔️</span>
+        </h1>
+
+        <div class="info-compra__resenas">
+          <span class="estrellas">★★★★★</span>
+          <strong>5.0</strong>
+          <span>(128 reseñas)</span>
+        </div>
+
+        <p class="rd-subtitulo">Tiende hasta 6 filas de ropa en una sola pared y pliégalo cuando no lo usas. Acero galvanizado que no se oxida.</p>
+
+        <div class="precio-actual-wrap">
+          <span class="precio-actual">S/ 150.00</span>
+          <span class="precio-tachado">S/ 200.00</span>
+          <span class="badge-descuento">-25%</span>
+          <span class="rd-ahorro">Ahorras S/ 50</span>
+        </div>
+
+        <div class="alerta-stock">
+          <div class="alerta-stock__texto">
+            ⚠️ <span data-stock-texto>¡SOLO QUEDAN 32 UNIDADES!</span>
+          </div>
+          <div class="alerta-stock__barra-fondo">
+            <div class="alerta-stock__barra-relleno" data-stock-barra style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <!-- Opciones de cantidad -->
+        <div class="opciones-cantidad">
+          <div class="opcion-cantidad seleccionada" data-cantidad="1">
+            <span class="opcion-cantidad__radio"></span>
+            <div class="opcion-cantidad__info">
+              <div class="opcion-cantidad__titulo">1 Unidad</div>
+              <div class="opcion-cantidad__subtitulo">Precio regular</div>
+            </div>
+            <div class="opcion-cantidad__precios">
+              <span class="opcion-cantidad__precio-final">S/ 150.00</span>
+            </div>
+          </div>
+
+          <div class="opcion-cantidad rd-opcion--recomendada" data-cantidad="2">
+            <span class="rd-recomendado">⭐ RECOMENDADO</span>
+            <span class="opcion-cantidad__radio"></span>
+            <div class="opcion-cantidad__info">
+              <span class="opcion-cantidad__badge">-20 SOLES</span>
+              <div class="opcion-cantidad__titulo">Lleva 2 y ahorra 20 soles dscto.</div>
+            </div>
+            <div class="opcion-cantidad__precios">
+              <span class="opcion-cantidad__precio-tachado">S/ 300.00</span>
+              <span class="opcion-cantidad__precio-final">S/ 140.00 c/u</span>
+            </div>
+          </div>
+
+          <div class="opcion-cantidad" data-cantidad="3">
+            <span class="opcion-cantidad__radio"></span>
+            <div class="opcion-cantidad__info">
+              <span class="opcion-cantidad__badge">-30 SOLES</span>
+              <div class="opcion-cantidad__titulo">Lleva 3 y ahorra 30 soles dscto.</div>
+            </div>
+            <div class="opcion-cantidad__precios">
+              <span class="opcion-cantidad__precio-tachado">S/ 450.00</span>
+              <span class="opcion-cantidad__precio-final">S/ 135.00 c/u</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA principal -->
+        <button class="btn-cta-principal" data-abrir-checkout>
+          🛒 PEDIR Y PAGAR AL RECIBIR
+          <span class="btn-cta-principal__sub">Envío y Pago Contraentrega</span>
+        </button>
+
+        <div class="rd-confianza">
+          <div class="rd-confianza__item"><span class="rd-confianza__icono">💵</span><span>Pagas al<br />recibir</span></div>
+          <div class="rd-confianza__item"><span class="rd-confianza__icono">🚚</span><span>Envíos a<br />todo el Perú</span></div>
+          <div class="rd-confianza__item"><span class="rd-confianza__icono">🛡️</span><span>Garantía<br />30 días</span></div>
+        </div>
+
+
+        <h2 class="rd-bloque-titulo">Por qué te va a encantar</h2>
+        <ul class="info-compra__beneficios">
+          <li><span class="info-compra__beneficio-icono">📏</span><span>Ahorra espacio en tu hogar</span></li>
+          <li>
+            <span class="info-compra__beneficio-icono">💪</span>
+            <span>
+              <span class="info-compra__beneficio-titulo">Estructura reforzada</span>
+              <span class="info-compra__beneficio-sub">Soporta hasta 120 KG de peso</span>
+            </span>
+          </li>
+          <li><span class="info-compra__beneficio-icono">🛡️</span><span>No se oxida ni se pela</span></li>
+          <li><span class="info-compra__beneficio-icono">🏠</span><span>Ideal para interiores, exteriores, zonas de lluvia y playa</span></li>
+          <li>
+            <span class="info-compra__beneficio-icono">🔧</span>
+            <span>
+              <span class="info-compra__beneficio-titulo">Fácil instalación</span>
+              <span class="info-compra__beneficio-sub">Tornillos incluidos, sin herramientas complicadas</span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="info-compra__incluye">
+          <div class="info-compra__incluye-titulo">Incluye todo lo necesario</div>
+          <div class="info-compra__incluye-chips">
+            <span class="chip-incluye">🧵 25m cable de acero inoxidable recubierto de PVC</span>
+            <span class="chip-incluye">🔩 Tarugos</span>
+            <span class="chip-incluye">🔩 Tirafones</span>
+            <span class="chip-incluye">⚙️ Wachas</span>
+            <span class="chip-incluye">🔒 Candados</span>
+          </div>
+        </div>
+
+        <div class="mej-garantia">
+          <div class="mej-garantia__sello">
+            <span class="mej-garantia__sello-num">30</span>
+            <span class="mej-garantia__sello-txt">DÍAS DE<br />GARANTÍA</span>
+          </div>
+          <div class="mej-garantia__info">
+            <div class="mej-garantia__titulo">🛡️ Compra 100% protegida</div>
+            <ul class="mej-garantia__lista">
+              <li>Si no quedas conforme, te devolvemos tu dinero</li>
+              <li>Pagas contra entrega: recién al recibir el producto</li>
+              <li>Producto original, tal cual las fotos</li>
+            </ul>
+          </div>
+        </div>
+<!-- ===== CONFIANZA: agencias de envío + métodos de pago (debajo del producto) ===== -->
+  <section class="franja-confianza franja-confianza--top">
+    <div class="contenedor">
+      <h3 class="seccion-titulo-centrado">Enviamos con los mejores couriers</h3>
+
+      <!--
+        LOGOS DE COURIERS: dinsides.png, shalom.png, olva-courier.png, marvisur.png
+        Tamaño recomendado: 160x60 px cada uno (fondo transparente PNG)
+        Estos logos son de las empresas de courier; reemplázalos con
+        los logos reales otorgados por cada empresa o tus aliados logísticos.
+      -->
+      <div class="logos-fila">
+        <img src="assets/images/logo-courier-dinsides.png" alt="Dinsides Courier"  loading="lazy" />
+        <img src="assets/images/logo-courier-shalom.png" alt="Shalom"  loading="lazy" />
+        <img src="assets/images/logo-courier-olva.png" alt="Olva Courier"  loading="lazy" />
+        <img src="assets/images/logo-courier-marvisur.png" alt="Expreso Marvisur"  loading="lazy" />
+      </div>
+
+      <!--
+        LOGOS DE MÉTODOS DE PAGO: visa.png, mastercard.png, amex.png, yape.png,
+        plin.png, bcp.png, scotiabank.png, interbank.png, bbva.png
+        Tamaño recomendado: 100x40 px cada uno (fondo transparente PNG)
+        Puedes descargar los logos oficiales desde el sitio de marca de
+        cada entidad (la mayoría tiene "brand guidelines" públicas).
+      -->
+      <div class="logos-fila logos-fila--pagos">
+        <img src="assets/images/logo-pago-visa.png" alt="Visa"  loading="lazy" />
+        <img src="assets/images/logo-pago-mastercard.png" alt="Mastercard"  loading="lazy" />
+        <img src="assets/images/logo-pago-amex.png" alt="American Express"  loading="lazy" />
+        <img src="assets/images/logo-pago-yape.png" alt="Yape"  loading="lazy" />
+        <img src="assets/images/logo-pago-plin.png" alt="Plin"  loading="lazy" />
+        <img src="assets/images/logo-pago-bcp.png" alt="BCP"  loading="lazy" />
+        <img src="assets/images/logo-pago-scotiabank.png" alt="Scotiabank"  loading="lazy" />
+        <img src="assets/images/logo-pago-interbank.png" alt="Interbank"  loading="lazy" />
+        <img src="assets/images/logo-pago-bbva.png" alt="BBVA"  loading="lazy" />
+      </div>
+
+          </div>
+  </section>
+
+        <div class="tienda-lider">
+          <div class="tienda-lider__header">
+            <span>🏅</span>
+            <span class="tienda-lider__titulo">Tienda Líder Platinum</span>
+          </div>
+          <div class="tienda-lider__subtitulo">¡Uno de los mejores del sitio!</div>
+          <div class="tienda-lider__barra"></div>
+          <div class="tienda-lider__metricas">
+            <div>
+              <div class="tienda-lider__metrica-numero">3,240</div>
+              <div class="tienda-lider__metrica-texto">Ventas en los últimos 60 días</div>
+            </div>
+            <div>
+              <div class="tienda-lider__metrica-numero">👍</div>
+              <div class="tienda-lider__metrica-texto">Brindamos buen servicio</div>
+            </div>
+            <div>
+              <div class="tienda-lider__metrica-numero">📦</div>
+              <div class="tienda-lider__metrica-texto">Entregas rápidas y seguras</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         SECCIÓN INSTALACIÓN EN LIMA
+         ============================================================ -->
+    <div class="seccion-instalacion">
+      <!--
+        IMAGEN: tecnico-instalando.jpg
+        Tamaño recomendado: 320x400 px (vertical, relación ~4:5)
+        Formato: JPG, foto real de un técnico instalando el producto
+        (o ilustración estilo flat si no tienes foto real todavía).
+        Se muestra recortada como columna lateral de la tarjeta.
+      -->
+      <img
+        src="assets/images/tecnico-instalando.jpg"
+        alt="Técnico instalando el tendedero"
+        class="seccion-instalacion__foto"
+       loading="lazy" />
+
+      <div class="seccion-instalacion__contenido">
+        <h2 class="seccion-instalacion__titulo">Instalación en <span>Lima</span></h2>
+        <p class="seccion-instalacion__subtitulo">Profesional, rápida y segura</p>
+
+        <div class="seccion-instalacion__chips">
+          <span class="seccion-instalacion__chip">✓ Técnicos expertos</span>
+          <span class="seccion-instalacion__chip">✓ Herramientas incluidas</span>
+          <span class="seccion-instalacion__chip">✓ Con garantía</span>
+        </div>
+
+        <div class="seccion-instalacion__pie">
+          <span class="seccion-instalacion__precio">S/ 50.00</span>
+          <span class="seccion-instalacion__precio-label">Opcional · solo Lima</span>
+        </div>
+
+        <label class="seccion-instalacion__agregar" for="campo-agrega-instalacion-vista">
+          <input type="checkbox" id="campo-agrega-instalacion-vista" />
+          <span>Agregar instalación a mi pedido</span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       PROBLEMA → SOLUCIÓN
+       ============================================================ -->
+  <!-- ===== SECCIÓN DESACTIVADA (¿Te pasa esto en casa?) — quitar los comentarios para reactivar =====
+  <section class="mej-problema">
+    <div class="contenedor">
+      <h3 class="mej-titulo">¿Te pasa esto en casa?</h3>
+      <p class="mej-subtitulo">El tendedero de siempre te complica la vida. El nuestro lo soluciona.</p>
+      <div class="mej-problema__grid">
+        <div class="mej-problema__col mej-problema__col--dolor">
+          <div class="mej-problema__badge mej-problema__badge--malo">😩 Antes</div>
+          <ul>
+            <li>❌ Ropa que no seca por falta de espacio</li>
+            <li>❌ Tendederos de soga que se rompen o ceden</li>
+            <li>❌ Se oxidan con la humedad y manchan la ropa</li>
+            <li>❌ Ocupan lugar todo el día, hasta cuando no los usas</li>
+          </ul>
+        </div>
+        <div class="mej-problema__col mej-problema__col--solucion">
+          <div class="mej-problema__badge mej-problema__badge--bueno">😍 Con nuestro tendedero</div>
+          <ul>
+            <li>✅ 6 filas: mucho más espacio para tender de una vez</li>
+            <li>✅ Acero galvanizado que soporta hasta 120 KG</li>
+            <li>✅ No se oxida ni se pela, ideal para zonas húmedas</li>
+            <li>✅ Se pliega a la pared y desaparece cuando no lo usas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  ===== FIN SECCIÓN DESACTIVADA ===== -->
+
+  <!-- ============================================================
+       SLIDER ANTES / DESPUÉS
+       Necesitas subir: assets/images/antes-ropa-amontonada.jpg
+                        assets/images/despues-tendedero.jpg
+       (mismo tamaño y ángulo las dos)
+       ============================================================ -->
+  <section class="mej-ba">
+    <div class="contenedor">
+      <span class="rd-seccion-kicker">Antes y después</span>
+      <h3 class="mej-titulo">Mira el cambio en tu hogar</h3>
+      <p class="mej-subtitulo">Desliza la barra para ver el antes y el después 👉</p>
+      <div class="ba" id="ba-slider">
+        <img class="ba__img ba__img--despues" src="assets/images/despues-tendedero.jpg" alt="Después: tendedero instalado con la ropa ordenada" draggable="false" />
+        <div class="ba__antes" id="ba-antes">
+          <img class="ba__img" src="assets/images/antes-ropa-amontonada.jpg" alt="Antes: ropa amontonada y desorden" draggable="false" />
+        </div>
+        <span class="ba__label ba__label--antes">ANTES</span>
+        <span class="ba__label ba__label--despues">DESPUÉS</span>
+        <div class="ba__divisor" id="ba-divisor">
+          <div class="ba__tirador"><span class="ba__flecha">‹</span><span class="ba__flecha">›</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CÓMO PEDIR (3 pasos)
+       ============================================================ -->
+  <section class="rd-pasos">
+    <div class="contenedor">
+      <span class="rd-seccion-kicker">Así de fácil</span>
+      <h3 class="mej-titulo">Pides hoy, pagas cuando llega</h3>
+      <div class="rd-pasos__grid">
+        <div class="rd-paso">
+          <span class="rd-paso__num">1</span>
+          <div class="rd-paso__icono">📲</div>
+          <div class="rd-paso__titulo">Haz tu pedido</div>
+          <p class="rd-paso__texto">Elige color y cantidad, llena tus datos y confírmalo por WhatsApp en 1 minuto.</p>
+        </div>
+        <div class="rd-paso">
+          <span class="rd-paso__num">2</span>
+          <div class="rd-paso__icono">🚚</div>
+          <div class="rd-paso__titulo">Te lo enviamos</div>
+          <p class="rd-paso__texto">En Lima llega a tu puerta el mismo día o al siguiente. A provincia, en 2 a 3 días hábiles por Shalom.</p>
+        </div>
+        <div class="rd-paso">
+          <span class="rd-paso__num">3</span>
+          <div class="rd-paso__icono">💵</div>
+          <div class="rd-paso__titulo">Pagas al recibir</div>
+          <p class="rd-paso__texto">Revisas tu tendedero y recién pagas: efectivo, Yape, Plin o transferencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMPARATIVA
+       ============================================================ -->
+  <!-- ===== SECCIÓN DESACTIVADA (Por qué vale la pena) — quitar los comentarios para reactivar =====
+  <section class="mej-compara">
+    <div class="contenedor">
+      <h3 class="mej-titulo">Por qué vale la pena</h3>
+      <p class="mej-subtitulo">La diferencia se nota desde el primer día.</p>
+      <div class="mej-compara__tabla">
+        <div class="mej-compara__fila mej-compara__fila--head">
+          <div class="mej-compara__celda mej-compara__celda--carac">Característica</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">Tendedero común</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">El nuestro</div>
+        </div>
+        <div class="mej-compara__fila">
+          <div class="mej-compara__celda mej-compara__celda--carac">Material</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">Plástico / soga</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">Acero galvanizado</div>
+        </div>
+        <div class="mej-compara__fila">
+          <div class="mej-compara__celda mej-compara__celda--carac">Resistencia</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">Se vence rápido</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">Hasta 120 KG</div>
+        </div>
+        <div class="mej-compara__fila">
+          <div class="mej-compara__celda mej-compara__celda--carac">Se oxida</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">Sí, con la humedad</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">No, anti-óxido</div>
+        </div>
+        <div class="mej-compara__fila">
+          <div class="mej-compara__celda mej-compara__celda--carac">Espacio</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">2-3 líneas</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">6 filas de tendido</div>
+        </div>
+        <div class="mej-compara__fila">
+          <div class="mej-compara__celda mej-compara__celda--carac">Se guarda</div>
+          <div class="mej-compara__celda mej-compara__celda--otros">Ocupa lugar fijo</div>
+          <div class="mej-compara__celda mej-compara__celda--nuestro">Plegable a la pared</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  ===== FIN SECCIÓN DESACTIVADA ===== -->
+
+  <!-- ============================================================
+       ESPECIFICACIONES TÉCNICAS
+       ⚠️ EDITÁ los valores por los reales de tu producto.
+       ============================================================ -->
+  <section class="mej-medidas">
+    <div class="contenedor">
+      <span class="rd-seccion-kicker">Ficha técnica</span>
+      <h3 class="mej-titulo">Medidas del producto</h3>
+      <p class="mej-subtitulo">Todo lo que necesitas saber, de un vistazo.</p>
+      <!--
+        IMAGEN DE MEDIDAS: subí tu imagen con las medidas ya marcadas
+        (la del "MODELO PREMIUM 6 FILAS" con 75 CM, 4 MTS, kit de accesorios).
+        Archivo: assets/images/producto-medidas.jpg
+        Tamaño recomendado: 1080x1080 px (cuadrada) o 1080x1350 px, peso < 400KB
+      -->
+      <div class="mej-medidas__marco">
+        <img class="mej-medidas__img"
+             src="assets/images/producto-medidas.jpg"
+             alt="Medidas del tendedero: 75 cm de ancho, separación 14 cm entre filas, base 30x30 cm, largo graduable hasta 4 metros"
+             loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FRANJA DE CONFIANZA: envíos, métodos de pago, clientes
+       ============================================================ -->
+  <section class="franja-confianza">
+    <div class="contenedor">
+<span class="rd-seccion-kicker">Clientes reales</span>
+      <h3 class="seccion-titulo-centrado">+10,000 clientes felices en todo el Perú</h3>
+
+      <!--
+        FOTOS DE CLIENTES (testimoniales): cliente-testimonio-1.jpg a cliente-testimonio-6.jpg
+        Tamaño recomendado: 300x330 px cada una (relación aprox. 1:1.1, vertical)
+        Formato: JPG, deben verse personas reales sosteniendo el paquete
+        recibido (idealmente con consentimiento/autorización del cliente).
+      -->
+      <div class="carrusel-social" data-carrusel data-dir="derecha">
+        <div class="carrusel-social__track">
+        <img src="assets/images/cliente-testimonio-1.jpg" alt="Cliente satisfecho 1" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-2.jpg" alt="Cliente satisfecho 2" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-3.jpg" alt="Cliente satisfecho 3" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-4.jpg" alt="Cliente satisfecho 4" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-5.jpg" alt="Cliente satisfecho 5" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-6.jpg" alt="Cliente satisfecho 6" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-7.jpg" alt="Cliente satisfecho 7" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-8.jpg" alt="Cliente satisfecho 8" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-9.jpg" alt="Cliente satisfecho 9" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-10.jpg" alt="Cliente satisfecho 10" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-1.jpg" aria-hidden="true" alt="Cliente satisfecho 1" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-2.jpg" aria-hidden="true" alt="Cliente satisfecho 2" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-3.jpg" aria-hidden="true" alt="Cliente satisfecho 3" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-4.jpg" aria-hidden="true" alt="Cliente satisfecho 4" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-5.jpg" aria-hidden="true" alt="Cliente satisfecho 5" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-6.jpg" aria-hidden="true" alt="Cliente satisfecho 6" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-7.jpg" aria-hidden="true" alt="Cliente satisfecho 7" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-8.jpg" aria-hidden="true" alt="Cliente satisfecho 8" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-9.jpg" aria-hidden="true" alt="Cliente satisfecho 9" loading="lazy" draggable="false" />
+        <img src="assets/images/cliente-testimonio-10.jpg" aria-hidden="true" alt="Cliente satisfecho 10" loading="lazy" draggable="false" />
+        </div>
+      </div>
+
+      <!-- Reseñas con texto -->
+      <div class="mej-resenas">
+        <div class="mej-resena">
+          <div class="mej-resena__top">
+            <span class="mej-resena__estrellas">★★★★★</span>
+            <span class="mej-resena__verificado">✔️ Compra verificada</span>
+          </div>
+          <p class="mej-resena__texto">"Llegó rapidísimo a Arequipa. Lo instalé sola en 15 minutos, aguanta un montón de ropa mojada sin problema. Súper recomendado."</p>
+          <div class="mej-resena__autor">— María G. · Arequipa</div>
+        </div>
+        <div class="mej-resena">
+          <div class="mej-resena__top">
+            <span class="mej-resena__estrellas">★★★★★</span>
+            <span class="mej-resena__verificado">✔️ Compra verificada</span>
+          </div>
+          <p class="mej-resena__texto">"Vivo en un depa chico y esto me salvó. Lo pliego y ni se nota. La calidad del acero se siente, no es como los de plástico de antes."</p>
+          <div class="mej-resena__autor">— Carlos M. · Lima, San Miguel</div>
+        </div>
+        <div class="mej-resena">
+          <div class="mej-resena__top">
+            <span class="mej-resena__estrellas">★★★★★</span>
+            <span class="mej-resena__verificado">✔️ Compra verificada</span>
+          </div>
+          <p class="mej-resena__texto">"Pagué al recibirlo, todo tal cual la foto. El técnico vino a instalarlo y quedó firme en la pared. Muy contenta con la compra."</p>
+          <div class="mej-resena__autor">— Rosa T. · Callao</div>
+        </div>
+      </div>
+
+      <h3 class="seccion-titulo-centrado" style="margin-top: 48px;">Envíos garantizados a todo el Perú</h3>
+
+      <!--
+        FOTOS DE ENVÍOS/PAQUETES: envio-paquete-1.jpg a envio-paquete-8.jpg
+        Tamaño recomendado: 200x200 px cada una (cuadrada)
+        Formato: JPG, fotos de paquetes empacados, camiones de reparto,
+        o evidencia de despacho (las que ya usas para mostrar logística real).
+      -->
+      <div class="carrusel-social" data-carrusel data-dir="izquierda">
+        <div class="carrusel-social__track">
+        <img src="assets/images/envio-paquete-1.jpg" alt="Envío 1" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-2.jpg" alt="Envío 2" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-3.jpg" alt="Envío 3" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-4.jpg" alt="Envío 4" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-5.jpg" alt="Envío 5" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-6.jpg" alt="Envío 6" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-7.jpg" alt="Envío 7" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-8.jpg" alt="Envío 8" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-9.jpg" alt="Envío 9" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-10.jpg" alt="Envío 10" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-11.jpg" alt="Envío 11" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-12.jpg" alt="Envío 12" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-1.jpg" aria-hidden="true" alt="Envío 1" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-2.jpg" aria-hidden="true" alt="Envío 2" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-3.jpg" aria-hidden="true" alt="Envío 3" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-4.jpg" aria-hidden="true" alt="Envío 4" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-5.jpg" aria-hidden="true" alt="Envío 5" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-6.jpg" aria-hidden="true" alt="Envío 6" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-7.jpg" aria-hidden="true" alt="Envío 7" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-8.jpg" aria-hidden="true" alt="Envío 8" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-9.jpg" aria-hidden="true" alt="Envío 9" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-10.jpg" aria-hidden="true" alt="Envío 10" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-11.jpg" aria-hidden="true" alt="Envío 11" loading="lazy" draggable="false" />
+        <img src="assets/images/envio-paquete-12.jpg" aria-hidden="true" alt="Envío 12" loading="lazy" draggable="false" />
+        </div>
+      </div>
+
+      <div class="beneficios-finales">
+        <div>
+          <div style="font-size:22px;">🚚</div>
+          <div class="beneficio-final__titulo">ENVÍOS A TODO EL PERÚ</div>
+          <div class="beneficio-final__texto">Llegamos a tu ciudad</div>
+        </div>
+        <div>
+          <div style="font-size:22px;">💰</div>
+          <div class="beneficio-final__titulo">PAGO CONTRA ENTREGA</div>
+          <div class="beneficio-final__texto">Paga cuando recibes tu pedido</div>
+        </div>
+        <div>
+          <div style="font-size:22px;">🛡️</div>
+          <div class="beneficio-final__titulo">SEGURO Y CONFIABLE</div>
+          <div class="beneficio-final__texto">Tu compra está protegida</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER DE MINI-BENEFICIOS (franja final oscura)
+       ============================================================ -->
+  <!-- ============================================================
+       FAQ — PREGUNTAS FRECUENTES  (⚠️ editá según tu operación)
+       ============================================================ -->
+  <section class="mej-faq">
+    <div class="contenedor">
+      <span class="rd-seccion-kicker">Resolvemos tus dudas</span>
+      <h3 class="mej-titulo">Preguntas frecuentes</h3>
+      <div class="mej-faq__lista">
+        <details class="mej-faq__item">
+          <summary>¿Cómo pago? ¿Es seguro?</summary>
+          <div class="mej-faq__resp">Pagas <strong>contra entrega</strong>: recién abonas cuando recibes el producto en tu casa si es en lima o para provincia en la agencia al momento del recojo. No pagas nada por adelantado.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Cuánto demora el envío?</summary>
+          <div class="mej-faq__resp">En Lima te llega el mismo dia o al dia siguiente de haber realizado tu pedido. A provincia, entre 2 y 3 días hábiles vía Shalom. Te pasamos el seguimiento por WhatsApp.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Que medios de pago aceptan? ¿Es seguro?</summary>
+          <div class="mej-faq__resp">Utilizamos <strong>todos los medios de pago</strong>: Yape, Plin, Transferencia(BCP, INTERBANK, BBVA, TODOS LOS BANCOS), Tarjeta de credito con IZIPAY.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿El envío tiene costo?</summary>
+          <div class="mej-faq__resp">En <strong>Lima</strong> el delivery a tu casa cuesta <strong>S/ 10</strong> y pagas al recibir. A <strong>provincia</strong> enviamos por Shalom y pagas el producto contraentrega. En Lima también puedes agregar instalación (opcional) por S/ 50.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Es difícil de instalar?</summary>
+          <div class="mej-faq__resp">No. Viene con tornillos, tarugos y tirafones incluidos, y se instala en pocos minutos. Todo lo necesario para su instalacion.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Cuánto peso aguanta?</summary>
+          <div class="mej-faq__resp">Hasta <strong>120 KG</strong> repartidos en sus 6 filas: puedes colgar bastante ropa mojada sin problema.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Tiene garantía?</summary>
+          <div class="mej-faq__resp">Sí, <strong>garantía de 30 días</strong>. Si no quedas conforme, te devolvemos tu dinero.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Viene en otros colores?</summary>
+          <div class="mej-faq__resp">Sí, en <strong>negro y blanco</strong>. Elige el color arriba, en la galería del producto.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA FINAL
+       ============================================================ -->
+  <section class="rd-cta-final">
+    <div class="contenedor rd-cta-final__in">
+      <img class="rd-cta-final__img" src="assets/images/producto-hero-principal.jpg" alt="Tendedero plegable 6 filas instalado" loading="lazy" />
+      <div class="rd-cta-final__texto">
+        <span class="rd-seccion-kicker rd-seccion-kicker--claro">Oferta por tiempo limitado</span>
+        <h3 class="rd-cta-final__titulo">Ordena tu lavandería hoy</h3>
+        <p class="rd-cta-final__sub">Pídelo ahora y págalo recién cuando llegue a tu casa.</p>
+        <div class="rd-cta-final__precio">
+          <strong>S/ 150.00</strong> <span class="precio-tachado">S/ 200.00</span>
+        </div>
+        <button class="btn-cta-principal rd-cta-final__btn" data-abrir-checkout>
+          🛒 PEDIR Y PAGAR AL RECIBIR
+          <span class="btn-cta-principal__sub">Envío y pago contraentrega</span>
+        </button>
+        <div class="rd-cta-final__mini">💵 Pagas al recibir · 🛡️ Garantía 30 días · 🚚 Todo el Perú</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mini-beneficios-footer">
+    <div class="contenedor">
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🚚 ENVÍOS RÁPIDOS A TODO EL PERÚ</div>
+        <div class="mini-beneficios-footer__item-texto">A todo el Perú incluso provincia</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">💰 PAGO CONTRA ENTREGA</div>
+        <div class="mini-beneficios-footer__item-texto">Paga al recibir tu pedido</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🛡️ GARANTÍA DE 30 DÍAS</div>
+        <div class="mini-beneficios-footer__item-texto">Si no estás feliz, te devolvemos tu dinero</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🎧 ATENCIÓN PERSONALIZADA</div>
+        <div class="mini-beneficios-footer__item-texto">Te ayudamos por WhatsApp</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="espaciador-barra-fija"></div>
+
+  <!-- ============================================================
+       BARRA FIJA INFERIOR (aparece al hacer scroll)
+       ============================================================ -->
+  <div class="barra-fija-inferior" id="barra-fija-inferior">
+    <div class="contenedor">
+      <div class="barra-fija-inferior__producto">
+        <img src="assets/images/miniatura-1-logo.jpg" alt="Tendedero Plegable 6 Filas"  loading="lazy" />
+        <div>
+          <div class="barra-fija-inferior__nombre" id="barra-fija-nombre">Tendedero Plegable 6 Filas</div>
+          <div class="barra-fija-inferior__precio">
+            <strong id="barra-fija-precio">S/ 150.00</strong> <span class="precio-tachado">S/ 200.00</span>
+            <span class="badge-descuento" id="barra-fija-badge">-25%</span>
+          </div>
+        </div>
+      </div>
+      <span class="barra-fija-inferior__stock">🔥 <span data-stock-numero>32</span> unidades</span>
+      <button class="barra-fija-inferior__cta" data-abrir-checkout>
+        PEDIR Y PAGAR AL RECIBIR
+        <span>Envío y Pago Contraentrega</span>
+      </button>
+    </div>
+  </div>
+  <!-- ============================================================
+       MODAL DE CHECKOUT (Lima / Provincia)
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-checkout-overlay">
+    <div class="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="modal-checkout-titulo">
+      <button class="modal-checkout__cerrar" data-cerrar-checkout aria-label="Cerrar formulario">✕</button>
+
+      <!-- ---- PASO 1: ¿A dónde enviamos tu pedido? (pantalla superpuesta) ---- -->
+      <div id="modal-checkout-destino" class="destino">
+        <div class="modal-checkout__header destino__header">
+          <span class="modal-checkout__header-icono">✅</span>
+          <div>
+            <div class="modal-checkout__titulo" id="modal-checkout-titulo">Completa tus datos</div>
+            <div class="modal-checkout__subtitulo">Paga al recibir tu pedido</div>
+          </div>
+        </div>
+
+        <h2 class="destino__titulo">¿A dónde enviamos tu pedido?</h2>
+        <p class="destino__subtitulo">Elige tu destino para continuar con tus datos</p>
+
+        <div class="destino__opciones">
+          <button type="button" class="destino__opcion" data-elegir-destino="lima">
+            <span class="destino__icono" aria-hidden="true">🏠</span>
+            <span class="destino__textos">
+              <span class="destino__opcion-titulo">Lima - Paga en casa</span>
+              <span class="destino__opcion-sub" id="destino-lima-subtitulo">Delivery S/ 10 · pagas cuando recibes</span>
+            </span>
+            <span class="destino__flecha" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="destino__opcion destino__opcion--provincia" data-elegir-destino="provincia">
+            <span class="destino__icono" aria-hidden="true">📦</span>
+            <span class="destino__textos">
+              <span class="destino__opcion-titulo">Provincia - Envío por Shalom</span>
+              <span class="destino__opcion-sub">Envío por Shalom · pagas el producto contraentrega</span>
+            </span>
+            <span class="destino__flecha" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="destino__pie">🔒 Pagas al recibir · ✅ Garantía de 30 días</div>
+      </div>
+
+      <!-- ---- PASO 2: Formulario ---- -->
+      <div id="modal-checkout-formulario" style="display:none;">
+        <div class="modal-checkout__header">
+          <span class="modal-checkout__header-icono">✅</span>
+          <div>
+            <div class="modal-checkout__titulo">Completa tus datos</div>
+            <div class="modal-checkout__subtitulo">Paga al recibir tu pedido</div>
+          </div>
+        </div>
+
+        <div class="modal-checkout__grid">
+          <!-- Columna izquierda: formulario -->
+          <div>
+            <div class="destino-elegido">
+              <span class="destino-elegido__icono" id="destino-elegido-icono">🏠</span>
+              <span class="destino-elegido__textos">
+                <span class="destino-elegido__label">Enviar a</span>
+                <span class="destino-elegido__titulo" id="destino-elegido-titulo">Lima - Paga en casa</span>
+              </span>
+              <button type="button" class="destino-elegido__cambiar" id="btn-cambiar-destino">Cambiar</button>
+            </div>
+
+            <div class="modal-paso">
+              <span class="modal-paso__numero">✎</span>
+              <span id="modal-checkout-titulo-paso2">Ingresa tus datos de entrega</span>
+            </div>
+
+            <!-- ===== Campos: ENVÍO A LIMA ===== -->
+            <div data-seccion-envio="lima" class="activa">
+              <div class="campo">
+                <label for="campo-nombre-lima">Nombre completo</label>
+                <input type="text" id="campo-nombre-lima" placeholder="Ej: Juan Pérez" />
+                <span class="campo__error-texto" data-error-de="campo-nombre-lima"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-whatsapp-lima">WhatsApp</label>
+                <input type="tel" id="campo-whatsapp-lima" placeholder="Ej: 912 345 678" />
+                <span class="campo__error-texto" data-error-de="campo-whatsapp-lima"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-distrito">Distrito</label>
+                <input type="text" id="campo-distrito" placeholder="Ej: Los Olivos" />
+                <span class="campo__error-texto" data-error-de="campo-distrito"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-direccion">Dirección exacta</label>
+                <input type="text" id="campo-direccion" placeholder="Ej: Av. Los Próceres 123, Urb. Los Jardines" />
+                <span class="campo__error-texto" data-error-de="campo-direccion"></span>
+
+                <!-- Mapa de ubicación de entrega (opcional pero recomendado) -->
+                <div class="mapa-entrega">
+                  <div class="mapa-entrega__barra">
+                    <input type="text" id="mapa-buscar" class="mapa-entrega__buscar"
+                           placeholder="🔎 Busca tu calle o distrito (ej: Risso, Lince)" />
+                    <button type="button" id="mapa-btn-buscar" class="mapa-entrega__btn-buscar">Buscar</button>
+                  </div>
+                  <ul id="mapa-resultados" class="mapa-entrega__resultados" style="display:none;"></ul>
+                  <div id="mapa-leaflet" class="mapa-entrega__mapa"></div>
+                  <div class="mapa-entrega__pie">
+                    <button type="button" id="btn-ubicacion-gps" class="mapa-entrega__gps">
+                      📍 Mi ubicación actual
+                    </button>
+                    <button type="button" id="btn-confirmar-ubicacion" class="mapa-entrega__confirmar">
+                      ✓ Confirmar ubicación
+                    </button>
+                  </div>
+                  <div id="mapa-estado" class="mapa-entrega__estado">📍 Arrastra el pin justo a tu puerta y toca Confirmar</div>
+                </div>
+                <span class="campo__ayuda">1) Busca tu calle o distrito para acercarte. 2) Arrastra el pin al número exacto de tu puerta. El número de casa lo escribes arriba en “Dirección exacta”.</span>
+              </div>
+
+              <label class="campo-checkbox" for="campo-agrega-instalacion">
+                <input type="checkbox" id="campo-agrega-instalacion" />
+                <span class="campo-checkbox__texto">¿Deseas agregar instalación en Lima?</span>
+                <span class="campo-checkbox__precio">S/ 50.00</span>
+              </label>
+
+              <div class="aviso-instalacion">
+                <!--
+                  IMAGEN/ÍCONO: icono-tecnico-instalador-pequeno.png
+                  Tamaño recomendado: 64x64 px (cuadrada, fondo transparente)
+                -->
+                <img src="assets/images/icono-tecnico-instalador-pequeno.png" alt="Técnico instalador" class="aviso-instalacion__icono"  loading="lazy" />
+                <div>
+                  <div class="aviso-instalacion__titulo">Servicio de instalación disponible solo para Lima</div>
+                  <div class="aviso-instalacion__texto">Nuestros técnicos instalan tu tendedero de forma segura y rápida. *Servicio opcional</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== Campos: ENVÍO A PROVINCIA ===== -->
+            <div data-seccion-envio="provincia">
+              <div class="campo">
+                <label for="campo-nombre-provincia">Nombre completo</label>
+                <input type="text" id="campo-nombre-provincia" placeholder="Ej: Juan Pérez" />
+                <span class="campo__error-texto" data-error-de="campo-nombre-provincia"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-dni">DNI</label>
+                <input type="text" id="campo-dni" placeholder="Ej: 12345678" inputmode="numeric" maxlength="8" />
+                <span class="campo__error-texto" data-error-de="campo-dni"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-whatsapp-provincia">WhatsApp</label>
+                <input type="tel" id="campo-whatsapp-provincia" placeholder="Ej: 912 345 678" />
+                <span class="campo__error-texto" data-error-de="campo-whatsapp-provincia"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-departamento">Departamento</label>
+                <select id="campo-departamento">
+                  <option value="">Ej: Arequipa</option>
+                  <option>Amazonas</option>
+                  <option>Áncash</option>
+                  <option>Apurímac</option>
+                  <option>Arequipa</option>
+                  <option>Ayacucho</option>
+                  <option>Cajamarca</option>
+                  <option>Cusco</option>
+                  <option>Huancavelica</option>
+                  <option>Huánuco</option>
+                  <option>Ica</option>
+                  <option>Junín</option>
+                  <option>La Libertad</option>
+                  <option>Lambayeque</option>
+                  <option>Loreto</option>
+                  <option>Madre de Dios</option>
+                  <option>Moquegua</option>
+                  <option>Pasco</option>
+                  <option>Piura</option>
+                  <option>Puno</option>
+                  <option>San Martín</option>
+                  <option>Tacna</option>
+                  <option>Tumbes</option>
+                  <option>Ucayali</option>
+                </select>
+                <span class="campo__error-texto" data-error-de="campo-departamento"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-ciudad-destino">Ciudad / Destino</label>
+                <input type="text" id="campo-ciudad-destino" placeholder="Ej: Arequipa, Cusco, Trujillo" />
+                <span class="campo__error-texto" data-error-de="campo-ciudad-destino"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-sede-shalom">Sede de Shalom más cercana a tu domicilio</label>
+                <input type="text" id="campo-sede-shalom" placeholder="Ej: Shalom Arequipa, Shalom Cusco, Shalom Trujillo" />
+                <span class="campo__error-texto" data-error-de="campo-sede-shalom"></span>
+              </div>
+
+              <div class="aviso-shalom">
+                <span class="aviso-shalom__icono">ℹ️</span>
+                <div>
+                  <div class="aviso-shalom__titulo">Tu pedido será enviado por Shalom.</div>
+                  <div class="aviso-shalom__texto">Indica la sede de Shalom más cercana a tu domicilio para coordinar la entrega.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: resumen -->
+          <div class="resumen-pedido">
+            <!--
+              IMAGEN: producto-resumen-checkout.jpg
+              Tamaño recomendado: 400x300 px (relación 4:3)
+              Puede ser la misma imagen del hero, recortada a 4:3,
+              optimizada para verse pequeña dentro del resumen.
+            -->
+            <img src="assets/images/producto-hero-principal.jpg" alt="Tendedero Plegable 6 Filas" class="resumen-pedido__producto-img"  loading="lazy" />
+            <div class="resumen-pedido__nombre" id="resumen-producto-nombre">Tendedero Plegable 6 Filas</div>
+            <div class="resumen-pedido__precio" id="resumen-producto-precio-unitario">S/ 150.00</div>
+
+            <div class="resumen-pedido__titulo">Resumen de tu pedido</div>
+            <div class="resumen-pedido__linea">
+              <span id="resumen-linea-producto-cantidad">Tendedero Plegable 6 Filas (1 unidad)</span>
+              <span id="resumen-linea-producto-precio">S/ 150.00</span>
+            </div>
+            <div class="resumen-pedido__linea">
+              <span>Color</span>
+              <span id="resumen-linea-color">Negro</span>
+            </div>
+            <div class="resumen-pedido__linea" id="resumen-linea-instalacion">
+              <span>Instalación (opcional)</span>
+              <span id="resumen-linea-instalacion-precio">No agregado</span>
+            </div>
+            <div class="resumen-pedido__linea">
+              <span>Envío / Delivery</span>
+              <span id="resumen-linea-envio-texto">S/ 10.00</span>
+            </div>
+
+            <div class="resumen-pedido__total">
+              <span class="resumen-pedido__total-label">Total a pagar</span>
+              <span class="resumen-pedido__total-valor" id="resumen-total-valor">S/ 150.00</span>
+            </div>
+
+            <div class="resumen-pedido__garantias">
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">💳</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Pago contra entrega</span>
+                  <span class="resumen-pedido__garantia-texto">Paga cuando recibas tu pedido</span>
+                </div>
+              </div>
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">🚚</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Envíos a todo el Perú</span>
+                  <span class="resumen-pedido__garantia-texto">Lima en 24-48 h · Provincia por Shalom</span>
+                </div>
+              </div>
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">✅</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Garantía de satisfacción</span>
+                  <span class="resumen-pedido__garantia-texto">Si no estás feliz, te devolvemos tu dinero</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-confirmar-pedido" id="btn-confirmar-pedido">
+          <span>✅ CONFIRMAR PEDIDO</span>
+          <span class="btn-confirmar-pedido__sub">Se abrirá WhatsApp con el resumen de tu pedido</span>
+        </button>
+
+        <div class="modal-checkout__privacidad">
+          🔒 Tus datos están 100% seguros y protegidos.
+        </div>
+      </div>
+
+      <!-- ---- Pantalla final: redirección a WhatsApp ---- -->
+      <div class="modal-checkout__exito" id="modal-checkout-exito">
+        <div class="modal-checkout__exito-icono modal-checkout__exito-icono--wsp">
+          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.2-.6-6-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.8 9.7 9.8 4.8 16 4.8s11.2 4.9 11.2 11-5 10.6-11.2 10.6zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+        </div>
+        <div class="modal-checkout__exito-titulo">¡Pedido listo! 🎉</div>
+        <div class="modal-checkout__exito-texto">
+          Te estamos llevando a WhatsApp con el resumen de tu pedido.
+          <strong>Solo toca “Enviar”</strong> para confirmarlo y coordinamos tu entrega.
+        </div>
+        <a class="modal-checkout__exito-wsp" id="btn-abrir-whatsapp" href="#" rel="noopener">Abrir WhatsApp</a>
+        <button type="button" class="modal-checkout__exito-cerrar" data-cerrar-checkout>Volver a la tienda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="js/config.js"></script>
+  <script src="js/pixels.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/checkout-modal.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/antes-despues.js"></script>
+  <script src="js/carrusel-clientes.js"></script>
+</body>
+</html>
