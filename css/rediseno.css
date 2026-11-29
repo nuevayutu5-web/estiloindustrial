@@ -822,3 +822,50 @@ body .info-compra__verificado {
   body .producto__grid { align-items: start; }
   body .galeria { position: sticky; top: 86px; }
 }
+
+/* Sello de confianza en la cabecera (reemplaza al botón de WhatsApp) */
+.rd-header__sello {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--rd-verde-claro);
+  color: var(--rd-verde);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* WhatsApp secundario al fondo, después de las preguntas frecuentes */
+.rd-dudas {
+  background: var(--rd-crema);
+  padding: 0 0 56px;
+}
+.rd-dudas__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.rd-dudas__texto {
+  font-family: var(--rd-font-titulos);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--rd-tinta);
+}
+.rd-dudas__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #bfe9cf;
+  background: #fff;
+  color: #128c4a;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.rd-dudas__link:hover { background: #effaf3; }
